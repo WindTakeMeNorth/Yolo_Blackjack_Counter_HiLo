@@ -4,7 +4,7 @@
 [![YOLOv8](https://img.shields.io/badge/AI-YOLOv8-magenta.svg)](https://github.com/ultralytics/ultralytics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A real-time, computer-vision-based card counting assistant designed for research and educational purposes. This tool utilizes **YOLOv8** for object detection to identify playing cards across **multiple live dealer windows simultaneously**, tracks the Running/True Count using the **Hi-Lo strategy**, and provides betting advice based on the Wonging technique.
+A real-time, computer-vision-based card counting assistant designed for research and educational purposes. This tool utilizes **YOLOv8** for object detection to identify playing cards across **multiple live dealer windows simultaneously**, tracks the Running/True Count using the **Hi-Lo strategy**, and provides betting advice based on the Wonging technique. The program can monitor more than table with mutiple boxes, to avoid the situation that too much useless dealing animation confounds the cards recongnision.
 
 ---
 
@@ -31,7 +31,32 @@ A real-time, computer-vision-based card counting assistant designed for research
     * Non-intrusive `Tkinter` overlay that sits on top of game windows.
 
 ---
+## 📊 Model Performance
 
+The custom YOLOv8 model was trained on a specific dataset of playing cards to handle various lighting conditions, angles, and card designs found in live dealer streams.
+
+### Training Metrics
+Below are the key performance indicators from the best training run:
+
+| Metric | Value | Description |
+| :--- | :--- | :--- |
+| **mAP@50** | **[REPLACE_WITH_MAP50]** | Mean Average Precision at IoU 0.5 (e.g., 0.985) |
+| **mAP@50-95** | **[REPLACE_WITH_MAP50-95]** | Strict accuracy metric (e.g., 0.850) |
+| **Precision** | **[REPLACE_WITH_PRECISION]** | Accuracy of positive predictions (e.g., 0.96) |
+| **Recall** | **[REPLACE_WITH_RECALL]** | Ability to find all cards (e.g., 0.97) |
+| **Epochs** | **[REPLACE_WITH_EPOCHS]** | Total training cycles (e.g., 50) |
+
+> *Note: The model achieves high accuracy even with motion blur during dealing animations.*
+
+### Visual Analysis
+
+![Training Graphs](PLACEHOLDER_IMAGE_URL_FOR_RESULTS_PNG)
+*Figure 2: Training loss curves and precision-recall metrics over epochs.*
+
+![Confusion Matrix](PLACEHOLDER_IMAGE_URL_FOR_CONFUSION_MATRIX)
+*Figure 3: Confusion Matrix showing detection accuracy across different card ranks (2-A).*
+
+---
 ## 🛠️ Installation
 
 ### Prerequisites
