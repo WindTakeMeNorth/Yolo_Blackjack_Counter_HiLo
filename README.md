@@ -33,29 +33,33 @@ A real-time, computer-vision-based card counting assistant designed for research
 ---
 ## 📊 Model Performance
 
-The custom YOLOv8 model was trained on a specific dataset of playing cards to handle various lighting conditions, angles, and card designs found in live dealer streams.
+The custom YOLOv8 model was trained on a dataset specifically annotated for playing cards. The training results indicate **near-perfect detection capabilities**, ensuring reliability even in fast-paced live dealer environments.
 
-### Training Metrics
-Below are the key performance indicators from the best training run:
+### Training Metrics (Best Run)
+Based on the analysis of `results.csv`, the model achieved the following metrics:
 
 | Metric | Value | Description |
 | :--- | :--- | :--- |
-| **mAP@50** | **[REPLACE_WITH_MAP50]** | Mean Average Precision at IoU 0.5 (e.g., 0.985) |
-| **mAP@50-95** | **[REPLACE_WITH_MAP50-95]** | Strict accuracy metric (e.g., 0.850) |
-| **Precision** | **[REPLACE_WITH_PRECISION]** | Accuracy of positive predictions (e.g., 0.96) |
-| **Recall** | **[REPLACE_WITH_RECALL]** | Ability to find all cards (e.g., 0.97) |
-| **Epochs** | **[REPLACE_WITH_EPOCHS]** | Total training cycles (e.g., 50) |
+| **mAP@50** | **99.3%** | Mean Average Precision at IoU 0.5 (Extremely high accuracy) |
+| **mAP@50-95** | **87.4%** | Strict accuracy metric (Excellent localization of cards) |
+| **Precision** | **99.2%** | The model rarely produces false positives |
+| **Recall** | **98.6%** | The model detects almost all cards on the screen |
+| **Training Time** | **~20 Epochs** | Fast convergence indicating high-quality data |
 
-> *Note: The model achieves high accuracy even with motion blur during dealing animations.*
+> *Note: With a Precision of 99.2%, the model is exceptionally good at ignoring non-card objects, reducing the risk of false counts.*
 
 ### Visual Analysis
 
-![Training Graphs](PLACEHOLDER_IMAGE_URL_FOR_RESULTS_PNG)
-*Figure 2: Training loss curves and precision-recall metrics over epochs.*
+Below are the visualizations generated during the training process, demonstrating the model's stability and accuracy.
+
+![Training Loss & Accuracy Curves](PLACEHOLDER_IMAGE_URL_FOR_RESULTS_PNG)
+*Figure 2: Performance curves showing rapid convergence and sustained high accuracy.*
 
 ![Confusion Matrix](PLACEHOLDER_IMAGE_URL_FOR_CONFUSION_MATRIX)
-*Figure 3: Confusion Matrix showing detection accuracy across different card ranks (2-A).*
+*Figure 3: Confusion Matrix. A strong diagonal line indicates correct classification across all ranks (2-A).*
 
+![Validation Batch Predictions](PLACEHOLDER_IMAGE_URL_FOR_VAL_BATCH)
+*Figure 4: Sample predictions on the validation set, showing tight bounding boxes around card ranks.*
 ---
 ## 🛠️ Installation
 
@@ -130,3 +134,7 @@ The current configuration uses an aggressive betting spread designed for a **£1
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
+
+
+
+
